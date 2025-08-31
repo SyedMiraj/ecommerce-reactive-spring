@@ -1,0 +1,394 @@
+{
+	"info": {
+		"_postman_id": "348bee70-9755-484d-9768-98f6d9fc820f",
+		"name": "ecommerce-reactive",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "2021329"
+	},
+	"item": [
+		{
+			"name": "Register as client",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"client@gmail.com\",\r\n  \"firstName\": \"Farzana\",\r\n  \"lastName\": \"Ahmed\",\r\n  \"password\": \"123\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8765/uaa/user/client",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8765",
+					"path": [
+						"uaa",
+						"user",
+						"client"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Register as Merchant",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n   \"email\": \"merchant@gmail.com\",\r\n   \"firstName\": \"Shahriar\",\r\n   \"lastName\": \"Miraj\",\r\n   \"password\": \"123\"\r\n }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8765/uaa/user/merchant",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8765",
+					"path": [
+						"uaa",
+						"user",
+						"merchant"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login-Client",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "grant_type",
+							"value": "client_credentials",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "client@gmail.com:123@localhost:8087/oauth/token",
+					"auth": {
+						"user": "client@gmail.com",
+						"password": "123"
+					},
+					"host": [
+						"localhost"
+					],
+					"port": "8087",
+					"path": [
+						"oauth",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login-Merchant",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "grant_type",
+							"value": "client_credentials",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "merchant@gmail.com:123@localhost:8087/oauth/token",
+					"auth": {
+						"user": "merchant@gmail.com",
+						"password": "123"
+					},
+					"host": [
+						"localhost"
+					],
+					"port": "8087",
+					"path": [
+						"oauth",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Save Product-Merchant",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6WyJtZXJjaGFudCJdLCJleHAiOjE3NTY3MjMzNTEsImF1dGhvcml0aWVzIjpbIm1lcmNoYW50Il0sImp0aSI6IjViNjJmMjZhLTkzMjYtNDdmNy1iNGFjLWRiOTRiYjZiMDE1ZSIsImNsaWVudF9pZCI6Im1lcmNoYW50QGdtYWlsLmNvbSJ9.FpbWq9CWJcjFcNITe_17K5Wh1cMgLu2qr6UETbYq_uI_4_1tm7vRoWRrK8l7lw2F4fQ80uYVClysdqOVPpQCvLBgKZXRiMUefjzWH9lNjxTPP23u_3vlSdC0BpHRaaOsJzFRpy7T4wM0IfLlAtILHJHWhV80bjk9DwP9xdKtIw6v7lAx2x8zOuM8nmWS2-vkBUuOpgkO9p4PRPjLDog8hO9g6yKidRAWgTT04taY777xIpv3EKpBwzj75qrrJO-rJb4zDsZ1w6cj9uGB0SoI_4Sikckq6UMBQw_Vis1lFQnEeH5_bxLKYvt5ITgwM5Fyd2czoVUvBIkt4VXdDzTwhg"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"sku\": \"bhs-114oo-xxz5\",\n    \"title\": \"Microsoft Xbox Series X\",\n    \"costPrice\": 440.00,\n    \"sellPrice\": 499.99,\n    \"inventoryCounts\": 11\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8765/product/save",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8765",
+					"path": [
+						"product",
+						"save"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Products-Merchant",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6WyJtZXJjaGFudCJdLCJleHAiOjE3NTY3MjMzNTEsImF1dGhvcml0aWVzIjpbIm1lcmNoYW50Il0sImp0aSI6IjViNjJmMjZhLTkzMjYtNDdmNy1iNGFjLWRiOTRiYjZiMDE1ZSIsImNsaWVudF9pZCI6Im1lcmNoYW50QGdtYWlsLmNvbSJ9.FpbWq9CWJcjFcNITe_17K5Wh1cMgLu2qr6UETbYq_uI_4_1tm7vRoWRrK8l7lw2F4fQ80uYVClysdqOVPpQCvLBgKZXRiMUefjzWH9lNjxTPP23u_3vlSdC0BpHRaaOsJzFRpy7T4wM0IfLlAtILHJHWhV80bjk9DwP9xdKtIw6v7lAx2x8zOuM8nmWS2-vkBUuOpgkO9p4PRPjLDog8hO9g6yKidRAWgTT04taY777xIpv3EKpBwzj75qrrJO-rJb4zDsZ1w6cj9uGB0SoI_4Sikckq6UMBQw_Vis1lFQnEeH5_bxLKYvt5ITgwM5Fyd2czoVUvBIkt4VXdDzTwhg"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8765/product/list/merchant?page=0&pageSize=10",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8765",
+					"path": [
+						"product",
+						"list",
+						"merchant"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "0"
+						},
+						{
+							"key": "pageSize",
+							"value": "10"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Products - quantity more than 0",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6WyJtZXJjaGFudCJdLCJleHAiOjE3NTY3MjMzNTEsImF1dGhvcml0aWVzIjpbIm1lcmNoYW50Il0sImp0aSI6IjViNjJmMjZhLTkzMjYtNDdmNy1iNGFjLWRiOTRiYjZiMDE1ZSIsImNsaWVudF9pZCI6Im1lcmNoYW50QGdtYWlsLmNvbSJ9.FpbWq9CWJcjFcNITe_17K5Wh1cMgLu2qr6UETbYq_uI_4_1tm7vRoWRrK8l7lw2F4fQ80uYVClysdqOVPpQCvLBgKZXRiMUefjzWH9lNjxTPP23u_3vlSdC0BpHRaaOsJzFRpy7T4wM0IfLlAtILHJHWhV80bjk9DwP9xdKtIw6v7lAx2x8zOuM8nmWS2-vkBUuOpgkO9p4PRPjLDog8hO9g6yKidRAWgTT04taY777xIpv3EKpBwzj75qrrJO-rJb4zDsZ1w6cj9uGB0SoI_4Sikckq6UMBQw_Vis1lFQnEeH5_bxLKYvt5ITgwM5Fyd2czoVUvBIkt4VXdDzTwhg"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8765/product/list/available?page=0&pageSize=2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8765",
+					"path": [
+						"product",
+						"list",
+						"available"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "0"
+						},
+						{
+							"key": "pageSize",
+							"value": "2"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Products - quantity equal 0",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6WyJtZXJjaGFudCJdLCJleHAiOjE3NTY3MjMzNTEsImF1dGhvcml0aWVzIjpbIm1lcmNoYW50Il0sImp0aSI6IjViNjJmMjZhLTkzMjYtNDdmNy1iNGFjLWRiOTRiYjZiMDE1ZSIsImNsaWVudF9pZCI6Im1lcmNoYW50QGdtYWlsLmNvbSJ9.FpbWq9CWJcjFcNITe_17K5Wh1cMgLu2qr6UETbYq_uI_4_1tm7vRoWRrK8l7lw2F4fQ80uYVClysdqOVPpQCvLBgKZXRiMUefjzWH9lNjxTPP23u_3vlSdC0BpHRaaOsJzFRpy7T4wM0IfLlAtILHJHWhV80bjk9DwP9xdKtIw6v7lAx2x8zOuM8nmWS2-vkBUuOpgkO9p4PRPjLDog8hO9g6yKidRAWgTT04taY777xIpv3EKpBwzj75qrrJO-rJb4zDsZ1w6cj9uGB0SoI_4Sikckq6UMBQw_Vis1lFQnEeH5_bxLKYvt5ITgwM5Fyd2czoVUvBIkt4VXdDzTwhg"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8765/product/list/not-available?page=0&pageSize=2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8765",
+					"path": [
+						"product",
+						"list",
+						"not-available"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "0"
+						},
+						{
+							"key": "pageSize",
+							"value": "2"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Order-Client",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6WyJjbGllbnQiXSwiZXhwIjoxNzU2NzI1NTQxLCJhdXRob3JpdGllcyI6WyJjbGllbnQiXSwianRpIjoiZjMwNzNlNjctZGY3NC00MDIyLTgzMmMtNTkwYjA3ZWZlNzgxIiwiY2xpZW50X2lkIjoiY2xpZW50QGdtYWlsLmNvbSJ9.LOszOL9EM3Qdqa_fdB0PuVE2wegDb3q8HE74u2oRvkW8w9jdv7QHY3bbCrDerlUKGOCHVedjYre_OxiAr1DEWHWaMp4wGXvw3b1mWiY-oS-UUjrv-JjM2lX0-BLWllkv1_JDtFYBxx2JDozLIFObi3-d0hLDV95d0ceTiPEgjvuJUFLjg-LYvMTgXKl6nY4U_nW_VjwMv_KLNHVLLkoSjhIzvoEmw1edZPGcC72U2WSmfg-yUbOjJn9YxCysjuKNC-QcMWvJS2jjEC9-TXx94hxi0g1JuObgPGBkrZWqbbvhW_QP_d5ypFGiMsNTiF4IP4OMSPHfhzu3VbpaP8iB9g"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"cartItemList\": [\n    {\"product\": {\"id\": 4}, \"quantity\": 1} \n  ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8765/order/save",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8765",
+					"path": [
+						"order",
+						"save"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Order-Client",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6WyJjbGllbnQiXSwiZXhwIjoxNzU2NzI1NTQxLCJhdXRob3JpdGllcyI6WyJjbGllbnQiXSwianRpIjoiZjMwNzNlNjctZGY3NC00MDIyLTgzMmMtNTkwYjA3ZWZlNzgxIiwiY2xpZW50X2lkIjoiY2xpZW50QGdtYWlsLmNvbSJ9.LOszOL9EM3Qdqa_fdB0PuVE2wegDb3q8HE74u2oRvkW8w9jdv7QHY3bbCrDerlUKGOCHVedjYre_OxiAr1DEWHWaMp4wGXvw3b1mWiY-oS-UUjrv-JjM2lX0-BLWllkv1_JDtFYBxx2JDozLIFObi3-d0hLDV95d0ceTiPEgjvuJUFLjg-LYvMTgXKl6nY4U_nW_VjwMv_KLNHVLLkoSjhIzvoEmw1edZPGcC72U2WSmfg-yUbOjJn9YxCysjuKNC-QcMWvJS2jjEC9-TXx94hxi0g1JuObgPGBkrZWqbbvhW_QP_d5ypFGiMsNTiF4IP4OMSPHfhzu3VbpaP8iB9g"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\n    \"id\": 26,\n  \"cartItemList\": [\n    {\"product\": {\"id\": 4}, \"quantity\": 1} \n  ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8765/order/save",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8765",
+					"path": [
+						"order",
+						"save"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get user orders-Client",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzY29wZSI6WyJjbGllbnQiXSwiZXhwIjoxNzU2NzI1NTQxLCJhdXRob3JpdGllcyI6WyJjbGllbnQiXSwianRpIjoiZjMwNzNlNjctZGY3NC00MDIyLTgzMmMtNTkwYjA3ZWZlNzgxIiwiY2xpZW50X2lkIjoiY2xpZW50QGdtYWlsLmNvbSJ9.LOszOL9EM3Qdqa_fdB0PuVE2wegDb3q8HE74u2oRvkW8w9jdv7QHY3bbCrDerlUKGOCHVedjYre_OxiAr1DEWHWaMp4wGXvw3b1mWiY-oS-UUjrv-JjM2lX0-BLWllkv1_JDtFYBxx2JDozLIFObi3-d0hLDV95d0ceTiPEgjvuJUFLjg-LYvMTgXKl6nY4U_nW_VjwMv_KLNHVLLkoSjhIzvoEmw1edZPGcC72U2WSmfg-yUbOjJn9YxCysjuKNC-QcMWvJS2jjEC9-TXx94hxi0g1JuObgPGBkrZWqbbvhW_QP_d5ypFGiMsNTiF4IP4OMSPHfhzu3VbpaP8iB9g"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8765/order/list/user?page=0&pageSize=1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8765",
+					"path": [
+						"order",
+						"list",
+						"user"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "0"
+						},
+						{
+							"key": "pageSize",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
